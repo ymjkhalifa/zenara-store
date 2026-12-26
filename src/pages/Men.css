@@ -1,0 +1,365 @@
+
+.men-page {
+  background: var(--color-ivory);
+  color: var(--color-espresso);
+}
+
+/* COLLECTION HERO */
+
+.men-hero {
+  position: relative;
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.men-hero-image {
+  position: absolute;
+  inset: 0;
+}
+
+.men-hero-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(20, 16, 13, 0.72) 0%,
+    rgba(20, 16, 13, 0.35) 48%,
+    rgba(20, 16, 13, 0.05) 100%
+  );
+}
+
+.men-hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.men-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  padding: 75px var(--page-padding);
+  color: white;
+}
+
+.men-hero-content .eyebrow {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.men-hero-content h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(45px, 5.5vw, 70px);
+  font-weight: 500;
+  line-height: 1.04;
+  margin: 18px 0;
+}
+
+.men-hero-content p {
+  max-width: 450px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 25px;
+}
+
+/* SHOPPING LAYOUT */
+
+.men-shopping {
+  display: grid;
+  grid-template-columns: 195px minmax(0, 1fr);
+  gap: 38px;
+  padding-top: 70px;
+  padding-bottom: 100px;
+}
+
+/* SIDEBAR */
+
+.men-sidebar {
+  align-self: start;
+  position: sticky;
+  top: 110px;
+  padding-right: 22px;
+  border-right: 1px solid var(--color-border);
+}
+
+.men-sidebar .eyebrow {
+  display: block;
+  margin-bottom: 13px;
+}
+
+.men-sidebar h2 {
+  font-family: var(--font-heading);
+  font-size: 29px;
+  font-weight: 500;
+  margin-bottom: 27px;
+}
+
+.men-sidebar-navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.men-sidebar-navigation button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 12px 10px;
+  border: none;
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: var(--color-muted);
+  text-align: left;
+  font-size: 13px;
+  transition: all 0.25s ease;
+}
+
+.men-sidebar-navigation button:hover {
+  color: var(--color-espresso);
+  background: rgba(213, 195, 165, 0.16);
+}
+
+.men-sidebar-navigation button.active {
+  color: var(--color-espresso);
+  border-left-color: var(--color-clay);
+  background: rgba(213, 195, 165, 0.2);
+  font-weight: 600;
+}
+
+.men-sidebar-navigation button span:last-child {
+  font-size: 11px;
+  color: var(--color-muted);
+}
+
+/* PRODUCTS AREA */
+
+.men-products {
+  min-width: 0;
+}
+
+.men-products-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.men-products-heading .eyebrow {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.men-products-heading h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(29px, 3vw, 38px);
+  font-weight: 500;
+}
+
+.men-products-count {
+  color: var(--color-muted);
+  font-size: 12px;
+  white-space: nowrap;
+  padding-bottom: 7px;
+}
+
+/* PRODUCT GRID */
+
+.men-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 29px 16px;
+  max-width: 1050px;
+}
+
+.men-product-card {
+  display: block;
+  min-width: 0;
+}
+
+.men-product-image {
+  position: relative;
+  overflow: hidden;
+  background: #eee9e1;
+  aspect-ratio: 4 / 5;
+}
+
+.men-product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.men-product-card:hover .men-product-image img {
+  transform: scale(1.04);
+}
+
+.men-product-information {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  padding-top: 11px;
+}
+
+.men-product-information h3 {
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 5px;
+  line-height: 1.5;
+}
+
+.men-product-information p {
+  color: var(--color-muted);
+  font-size: 10px;
+}
+
+.men-product-information > span {
+  flex-shrink: 0;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.product-label {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 6px 9px;
+  background: var(--color-ivory);
+  color: var(--color-espresso);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  .men-shopping {
+    grid-template-columns: 165px minmax(0, 1fr);
+    gap: 25px;
+  }
+
+  .men-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 27px 14px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+  .men-hero {
+    min-height: 430px;
+  }
+
+  .men-hero-content {
+    padding: 65px var(--page-padding);
+  }
+
+  .men-hero-content h1 {
+    font-size: 48px;
+  }
+
+  .men-shopping {
+    display: block;
+    padding-top: 45px;
+    padding-bottom: 75px;
+  }
+
+  .men-sidebar {
+    position: static;
+    padding-right: 0;
+    border-right: none;
+    margin-bottom: 30px;
+  }
+
+  .men-sidebar h2 {
+    margin-bottom: 15px;
+  }
+
+  .men-sidebar-navigation {
+    flex-direction: row;
+    gap: 9px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    scrollbar-width: none;
+  }
+
+  .men-sidebar-navigation::-webkit-scrollbar {
+    display: none;
+  }
+
+  .men-sidebar-navigation button {
+    width: auto;
+    flex-shrink: 0;
+    gap: 12px;
+    padding: 10px 13px;
+    border: 1px solid var(--color-border);
+    background: transparent;
+    white-space: nowrap;
+  }
+
+  .men-sidebar-navigation button.active {
+    border: 1px solid var(--color-espresso);
+    background: var(--color-espresso);
+    color: white;
+  }
+
+  .men-sidebar-navigation button.active span:last-child {
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .men-products-heading {
+    margin-bottom: 20px;
+  }
+
+  .men-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 11px;
+  }
+
+  .men-product-image {
+    aspect-ratio: 4 / 5;
+  }
+
+  .men-product-information {
+    flex-direction: column;
+    gap: 5px;
+    padding-top: 9px;
+  }
+
+  .men-product-information h3 {
+    font-size: 11px;
+  }
+
+  .men-product-information > span {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 400px) {
+  .men-hero-content h1 {
+    font-size: 41px;
+  }
+
+  .men-products-heading h2 {
+    font-size: 27px;
+  }
+
+  .men-product-grid {
+    gap: 21px 9px;
+  }
+
+  .men-product-information h3 {
+    font-size: 10px;
+  }
+}
+
+
